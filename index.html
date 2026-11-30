@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#08090d"><title>DITDUT FLOATING AI PRO</title>
+<style>
+:root{--bg:#08090d;--card:#11141d;--line:#242b3a;--blue:#2878ff;--muted:#9ba6ba;--white:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#15264a 0,transparent 34%),var(--bg);color:var(--white);font-family:Arial,sans-serif}
+header{padding:24px 20px 14px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:900;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:5px}
+.pill{border:1px solid #2456a5;color:#83b4ff;border-radius:30px;padding:7px 11px;font-size:10px}
+main{padding:8px 16px 30px}.hero{padding:22px;border:1px solid #27344e;border-radius:24px;background:linear-gradient(135deg,#151e31,#0d111b);box-shadow:0 14px 35px #0008}
+.kicker{color:#77aaff;font-size:11px;letter-spacing:2px}.hero h1{font-size:28px;margin:10px 0}.hero p{color:var(--muted);font-size:13px;line-height:1.6}
+button{border:0;border-radius:14px;padding:13px 16px;background:var(--blue);color:white;font-weight:800}
+.secondary{background:#20293a;border:1px solid #34425b}.wide{width:100%;margin-top:10px}
+.section{margin:24px 2px 12px;font-size:14px;color:#dbe5f7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile,.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.tile .ico{font-size:24px}.tile b{display:block;margin-top:12px;font-size:13px}.tile span{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.card{margin-top:10px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+label{font-size:12px;color:var(--muted)}input,textarea,select{width:100%;margin-top:8px;background:#090d16;color:white;border:1px solid #30394b;border-radius:12px;padding:13px;font-size:14px}
+textarea{min-height:82px;resize:vertical}.result{color:#d8e5ff;background:#0b1425;border:1px solid #203b65;padding:13px;border-radius:12px;font-size:13px;line-height:1.6;margin-top:10px;white-space:pre-wrap}
+nav{display:flex;gap:8px;overflow:auto;margin:18px 0}nav button{white-space:nowrap;padding:10px 13px;font-size:11px}.hidden{display:none}.muted{color:var(--muted);font-size:11px;line-height:1.5}
+footer{text-align:center;color:#67738a;font-size:10px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="brand">DITDUT <span style="color:#4b91ff">AI</span><small>FLOATING ASSISTANT PRO</small></div><div class="pill">● SYSTEM READY</div></header>
+<main>
+<section class="hero"><div class="kicker">SMART OVERLAY EXPERIENCE</div><h1>Your AI, Everywhere.</h1><p>Asisten mengambang, launcher praktis, dan ruang latihan belajar dalam satu aplikasi.</p><button class="wide" onclick="enableFloat()">✦ AKTIFKAN FLOATING AI</button><button class="wide secondary" onclick="disableFloat()">MATIKAN FLOATING AI</button></section>
+<nav><button onclick="show('home')">Dashboard</button><button class="secondary" onclick="show('tutor')">AI Tutor</button><button class="secondary" onclick="show('cbt')">CBT Practice</button><button class="secondary" onclick="show('settings')">Settings</button></nav>
+<section id="home"><div class="section">QUICK ACCESS</div><div class="grid">
+<div class="tile"><div class="ico">🤖</div><b>Floating Assistant</b><span>Panel mini di atas aplikasi</span></div>
+<div class="tile"><div class="ico">🧠</div><b>AI Tutor</b><span>Bantuan belajar offline</span></div>
+<div class="tile"><div class="ico">📝</div><b>CBT Practice</b><span>Latihan soal mandiri</span></div>
+<div class="tile"><div class="ico">⏱️</div><b>Study Timer</b><span>Fokus belajar</span></div>
+</div><div class="card"><div class="row"><b>Status overlay</b><span class="pill">Dikendalikan Android</span></div><p class="muted">Untuk menampilkan robot di atas aplikasi lain, berikan izin "Tampil di atas aplikasi lain" saat diminta.</p></div></section>
+<section id="tutor" class="hidden"><div class="section">AI TUTOR • OFFLINE</div><div class="card"><label>Pertanyaan atau materi latihan</label><textarea id="question" placeholder="Contoh: Jelaskan fotosintesis dengan bahasa sederhana..."></textarea><button class="wide" onclick="explain()">Jelaskan materi</button><div id="tutorResult" class="result">Penjelasan akan muncul di sini.</div><p class="muted">Tutor offline ini memberi panduan belajar dasar, bukan model AI online.</p></div></section>
+<section id="cbt" class="hidden"><div class="section">CBT PRACTICE</div><div class="card"><div class="row"><b id="qcount">Soal 1 dari 3</b><span class="pill" id="score">Skor: 0</span></div><h3 id="qtext">Planet yang dikenal sebagai planet merah adalah...</h3><div id="choices"></div><div class="row" style="margin-top:14px"><button class="secondary" onclick="prevQ()">Sebelumnya</button><button onclick="nextQ()">Berikutnya</button></div><div id="feedback" class="result">Pilih jawaban untuk melihat pembahasan.</div></div></section>
+<section id="settings" class="hidden"><div class="section">PERSONALIZATION</div><div class="card"><label>Warna aksen</label><select onchange="accent(this.value)"><option value="#2878ff">Electric Blue</option><option value="#9b5cff">Violet</option><option value="#16bd83">Emerald</option><option value="#ff8a32">Orange</option></select><label style="display:block;margin-top:18px">Ukuran tampilan dashboard</label><input type="range" min="90" max="110" value="100" oninput="document.body.style.zoom=this.value+'%'"><button class="wide secondary" onclick="AndroidBridge.openAndroidSettings()">Buka pengaturan Android</button></div></section>
+</main><footer>DITDUT FLOATING AI PRO • VERSION 1.0.0</footer>
+<script>
+function enableFloat(){if(window.AndroidBridge)AndroidBridge.enableFloating();else alert('Fitur overlay tersedia setelah dipasang sebagai APK Android.')}
+function disableFloat(){if(window.AndroidBridge)AndroidBridge.disableFloating();}
+function show(id){['home','tutor','cbt','settings'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
+function explain(){let q=document.getElementById('question').value.trim();document.getElementById('tutorResult').textContent=q?'Panduan belajar untuk: '+q+'\n\n1. Tentukan kata kunci dan konsep utama.\n2. Pisahkan informasi yang diketahui dan yang ditanyakan.\n3. Hubungkan dengan rumus atau konsep yang relevan.\n4. Susun jawaban dengan alasan yang jelas.\n\nCatatan: ini panduan offline sederhana, bukan jawaban dari model AI online.':'Tulis pertanyaan terlebih dahulu.';}
+function accent(c){document.documentElement.style.setProperty('--blue',c);}
+const questions=[
+{q:'Planet yang dikenal sebagai planet merah adalah...',a:['Venus','Mars','Jupiter','Saturnus'],correct:1,why:'Mars tampak kemerahan karena mineral besi teroksidasi pada permukaannya.'},
+{q:'Hasil utama fotosintesis adalah...',a:['Glukosa dan oksigen','Garam dan air','Protein dan nitrogen','Karbon dan besi'],correct:0,why:'Fotosintesis menggunakan cahaya, air, dan karbon dioksida untuk menghasilkan gula dan oksigen.'},
+{q:'Satuan SI untuk gaya adalah...',a:['Joule','Watt','Newton','Pascal'],correct:2,why:'Gaya diukur dalam newton (N).'}
+];let qi=0,answers={};
+function renderQ(){let q=questions[qi];document.getElementById('qcount').textContent='Soal '+(qi+1)+' dari '+questions.length;document.getElementById('qtext').textContent=q.q;document.getElementById('choices').innerHTML=q.a.map((a,i)=>'<button class="wide secondary" style="text-align:left;background:'+(answers[qi]===i?'#173c70':'#20293a')+'" onclick="choose('+i+')">'+String.fromCharCode(65+i)+'. '+a+'</button>').join('');document.getElementById('feedback').textContent=answers[qi]===undefined?'Pilih jawaban untuk melihat pembahasan.':(answers[qi]===q.correct?'Benar. ':'Belum tepat. ')+q.why;document.getElementById('score').textContent='Skor: '+Object.keys(answers).filter(k=>answers[k]===questions[k].correct).length;}
+function choose(i){answers[qi]=i;renderQ()}function nextQ(){qi=(qi+1)%questions.length;renderQ()}function prevQ(){qi=(qi+questions.length-1)%questions.length;renderQ()}renderQ();
+</script></body></html>
